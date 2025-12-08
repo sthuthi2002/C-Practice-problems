@@ -19,7 +19,8 @@ Docker URL = unix:///var/run/docker.sock
 sudo nano /lib/systemd/system/docker.service
 
 # Comment existing ExecStart line and add below line
-ExecStart=/usr/bin/dockerd -H unix:///var/run/docker.sock -H tcp://0.0.0.0:2375    
+ExecStart=/usr/bin/dockerd -H unix:///var/run/docker.sock -H tcp://0.0.0.0:2375 --containerd=/run/containerd/containerd.sock
+    
 
 sudo systemctl daemon-reload
 sudo systemctl daemon-reexec
